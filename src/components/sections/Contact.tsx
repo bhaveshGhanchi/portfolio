@@ -17,7 +17,8 @@ export function Contact() {
           Let&apos;s talk.
         </motion.h2>
         <p className="mt-4 max-w-md text-muted">
-          Open to roles in distributed systems, backend, and AI infrastructure.
+          Interested in network systems, observability, AI infrastructure, and open
+          source.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">

@@ -11,13 +11,15 @@ export type Project = {
   role?: string;
   highlights?: string[];
   metric?: { label: string; value: string };
+  result?: string;
+  note?: string;
 };
 
 export const featuredProject: Project = {
   slug: "otas",
   name: "OTAS",
   summary:
-    "Observability and monitoring platform for agentic AI systems — capturing prompts, tool calls, latency, and outcomes while reconstructing execution lineage across multi-agent runs, handoffs, retries, and failures.",
+    "Observability for agentic AI systems: prompts, tool calls, latency, outcomes, and execution lineage across multi-agent runs, handoffs, retries, and failures.",
   stack: [
     "Python",
     "Django",
@@ -30,7 +32,7 @@ export const featuredProject: Project = {
   ],
   repoUrl: "https://github.com/bhaveshGhanchi/otas",
   featured: true,
-  role: "OpenTelemetry tracing, MCP ingestion, and CLI hooks",
+  role: "Personal fork of Anirudh-RV/otas. My work: OpenTelemetry tracing, canonical events, MCP ingestion, CLI hooks.",
   highlights: [
     "Co-engineered an observability and monitoring platform for agentic AI systems, capturing prompts, tool calls, latency, and outcomes while reconstructing execution lineage across multi-agent runs, handoffs, retries, and failures.",
     "Built OpenTelemetry tracing and a Pydantic-validated MCP ingestion server with CLI hooks for Claude Code, Cursor, and Codex.",
@@ -41,40 +43,48 @@ export const featuredProject: Project = {
 
 export const projects: Project[] = [
   {
-    slug: "nimbuskv",
-    name: "NimbusKV",
-    summary:
-      "3-node distributed key-value store in Go using only the standard library — Raft-style leader election, quorum writes, atomic snapshots, and tombstone deletes. ~100 ms median failover; 2.4x single-node write latency (70 → 167 μs p50).",
-    stack: ["Go", "HTTP", "Docker Compose", "Raft"],
-    repoUrl: "https://github.com/bhaveshGhanchi/NimbusKV",
-    metric: { label: "failover", value: "~100 ms" },
-  },
-  {
     slug: "leap",
     name: "LEAP",
     summary:
-      "TCP-style reliable transport from scratch over UDP — sliding windows, cumulative ACKs, fast retransmission, adaptive RTO, Tahoe congestion control, and CRC32/SHA-256 integrity. 46.2 MB/s at 0% loss; 88.8% efficiency at 10% loss.",
+      "TCP-style reliable transport over UDP in Java. Sliding window, fast retransmission, congestion control, adaptive timeout, and SHA-256 integrity checks.",
+    result: "46.2 MB/s at 0% loss; 88.8% efficiency at 10% loss.",
     stack: ["Java", "UDP", "Maven"],
     repoUrl: "https://github.com/bhaveshGhanchi/leap",
-    metric: { label: "throughput", value: "46.2 MB/s" },
   },
   {
-    slug: "biomedical-rag",
-    name: "Biomedical RAG",
+    slug: "nimbuskv",
+    name: "NimbusKV",
     summary:
-      "Published biomedical RAG Q&A system — MiniLM embeddings, top-5 FAISS retrieval, and QLoRA-tuned Mistral-7B on MedQuAD; 0.88–0.90 BERTScore F1.",
-    stack: ["PyTorch", "FAISS", "QLoRA", "Mistral-7B"],
-    externalUrl: "https://arxiv.org/abs/2509.05505",
-    metric: { label: "BERTScore-F1", value: "0.88–0.90" },
+      "Replicated key-value store in Go, standard library only. Raft-style leader election, majority writes, dynamic membership, and crash-safe persistence.",
+    result: "~100 ms median failover in local 3-node tests.",
+    stack: ["Go", "HTTP", "Docker Compose", "Raft"],
+    repoUrl: "https://github.com/bhaveshGhanchi/NimbusKV",
+  },
+  {
+    slug: "otas",
+    name: "OTAS",
+    summary: featuredProject.summary,
+    note: featuredProject.role,
+    result: "149 ms p95 latency with 10 concurrent agents across 800 sessions.",
+    stack: ["Python", "Django", "OpenTelemetry", "PostgreSQL", "MCP"],
+    repoUrl: featuredProject.repoUrl,
   },
   {
     slug: "preploop",
     name: "PrepLoop",
     summary:
-      "Interview prep platform with approach-first coding, system design, and behavioral workflows — plus cross-device sync and offline caching.",
+      "Interview prep workspace for coding practice, system design, and behavioral stories, with cross-device sync and offline caching.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
     repoUrl: "https://github.com/bhaveshGhanchi/PrepLoop",
     liveUrl: "https://prep-loop-two.vercel.app",
-    metric: { label: "status", value: "LIVE" },
+  },
+  {
+    slug: "biomedical-rag",
+    name: "Biomedical RAG",
+    summary:
+      "Biomedical question-answering with MiniLM embeddings, FAISS retrieval, and QLoRA-tuned Mistral-7B.",
+    result: "0.88–0.90 BERTScore F1 on MedQuAD.",
+    stack: ["PyTorch", "FAISS", "QLoRA", "Mistral-7B"],
+    externalUrl: "https://arxiv.org/abs/2509.05505",
   },
 ];

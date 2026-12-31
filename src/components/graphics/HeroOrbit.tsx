@@ -74,7 +74,7 @@ const INTERESTS: Interest[] = [
     id: "games",
     label: "Unity / C#",
     blurb:
-      "Current internship — Robot Race vehicle simulation and 6-player multiplayer sync in C#.",
+      "Core Gameplay Lead on Robot Race (2026 – Jan 2027) — vehicle simulation and 6-player multiplayer sync in C#.",
     related: [
       { label: "Experience", href: "#about", kind: "section" },
       { label: "Resume", href: "/BhaveshGhanchi_Resume.pdf", kind: "docs" },
@@ -221,7 +221,7 @@ export function HeroOrbit() {
 
       {/* Real clickable interest chips */}
       <div className="border-t border-white/10 px-3 pt-3 pb-2">
-        <p className="mb-2 font-mono text-[10px] tracking-wide text-white/40">
+        <p className="mb-2 font-mono text-[10px] tracking-wide text-white/55">
           Interests — pick one
         </p>
         <div className="flex flex-wrap gap-2">

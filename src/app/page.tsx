@@ -5,6 +5,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { FeaturedOtas } from "@/components/sections/FeaturedOtas";
 import { Hero } from "@/components/sections/Hero";
+import { OpenSource } from "@/components/sections/OpenSource";
 import { Projects } from "@/components/sections/Projects";
 
 export default function Home() {
@@ -14,9 +15,10 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <FeaturedOtas />
         <Projects />
+        <FeaturedOtas />
         <About />
+        <OpenSource />
         <Contact />
       </main>
       <Footer />

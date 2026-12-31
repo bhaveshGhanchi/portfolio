@@ -64,16 +64,38 @@ export function Hero() {
           >
             <Magnetic strength={0.25}>
               <a
-                href="#work"
-                className="inline-flex bg-ink px-5 py-3 font-mono text-xs text-white transition hover:bg-accent"
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex bg-ink text-white hover:bg-accent px-5 py-3 font-mono text-xs transition"
               >
-                See OTAS
+                GitHub
               </a>
             </Magnetic>
             <Magnetic strength={0.25}>
               <a
-                href="#projects"
-                className="inline-flex border border-line px-5 py-3 font-mono text-xs text-ink transition hover:border-ink"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex border border-line text-ink hover:border-ink px-5 py-3 font-mono text-xs transition"
+              >
+                LinkedIn
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.25}>
+              <a
+                href={site.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex border border-line text-ink hover:border-ink px-5 py-3 font-mono text-xs transition"
+              >
+                Resume
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.25}>
+              <a
+                href={"#projects"}
+                className="inline-flex border border-line text-ink hover:border-ink px-5 py-3 font-mono text-xs transition"
               >
                 Projects
               </a>

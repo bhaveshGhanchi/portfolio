@@ -17,10 +17,16 @@ export function Projects() {
           Projects
         </motion.h2>
         <p className="mt-3 max-w-lg text-muted">
-          Source on GitHub — PrepLoop is live.
+          Networking and distributed systems first. PrepLoop is live.
         </p>
 
-        <div className="mt-12 grid gap-3 md:grid-cols-2">
+        <p className="mt-8 border-l-2 border-accent bg-surface px-4 py-3 text-sm leading-relaxed text-ink">
+          Building EarthQuakeMap: a free California public-data map for
+          earthquake history, live cameras, incidents, closures, and hazards.
+          Coming soon.
+        </p>
+
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}

@@ -33,14 +33,15 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <h3 className="font-display text-xl font-bold tracking-tight group-hover:text-accent md:text-2xl">
           {project.name}
         </h3>
-        {project.metric ? (
-          <p className="shrink-0 font-mono text-[11px] text-muted">
-            {project.metric.value}
-          </p>
-        ) : null}
       </div>
 
       <p className="mt-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+      {project.result ? (
+        <p className="mt-3 text-sm font-semibold text-ink">{project.result}</p>
+      ) : null}
+      {project.note ? (
+        <p className="mt-3 text-xs leading-relaxed text-muted">{project.note}</p>
+      ) : null}
 
       <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1">
         {project.stack.map((tech) => (
@@ -60,8 +61,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           {project.liveUrl
             ? "Open live →"
             : project.externalUrl
-              ? "Paper →"
-              : "Source →"}
+              ? "Paper (arXiv:2509.05505) →"
+              : "GitHub →"}
         </a>
         {secondary ? (
           <a
@@ -70,7 +71,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="font-mono text-xs text-muted transition hover:text-ink"
           >
-            repo
+            GitHub
           </a>
         ) : null}
       </div>

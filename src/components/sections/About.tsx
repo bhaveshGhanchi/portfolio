@@ -71,13 +71,13 @@ export function About() {
 
           <div className="space-y-10">
             <div>
-              <p className="font-mono text-[11px] text-white/45">Education</p>
+              <p className="font-mono text-[11px] text-white/55">Education</p>
               <ul className="mt-4 space-y-6">
                 {site.education.map((edu) => (
                   <li key={edu.school}>
                     <p className="font-display text-lg font-bold">{edu.school}</p>
                     <p className="mt-1 text-sm text-white/65">{edu.degree}</p>
-                    <p className="mt-1 font-mono text-[11px] text-white/40">
+                    <p className="mt-1 font-mono text-[11px] text-white/55">
                       {edu.detail}
                     </p>
                   </li>
@@ -86,7 +86,7 @@ export function About() {
             </div>
 
             <div>
-              <p className="font-mono text-[11px] text-white/45">
+              <p className="font-mono text-[11px] text-white/55">
                 Publications
               </p>
               <ul className="mt-4 space-y-5">
@@ -101,7 +101,7 @@ export function About() {
                       {pub.title}
                     </a>
                     <p className="mt-1 text-sm text-white/65">{pub.authors}</p>
-                    <p className="mt-1 font-mono text-[11px] text-white/40">
+                    <p className="mt-1 font-mono text-[11px] text-white/55">
                       {pub.venue}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-white/60">
@@ -113,20 +113,24 @@ export function About() {
             </div>
 
             <div>
-              <p className="font-mono text-[11px] text-white/45">Skills</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {Object.values(site.skills)
-                  .flat()
-                  .map((skill) => (
-                    <motion.span
-                      key={skill}
-                      whileHover={{ backgroundColor: "#ff4b1f", color: "#fff" }}
-                      className="border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/75"
-                    >
-                      {skill}
-                    </motion.span>
-                  ))}
-              </div>
+              <p className="font-mono text-[11px] text-white/55">Skills</p>
+              <dl className="mt-4 space-y-4">
+                {Object.entries(site.skills).map(([group, skills]) => (
+                  <div key={group}>
+                    <dt className="text-sm font-semibold text-white/85">{group}</dt>
+                    <dd className="mt-2 flex flex-wrap gap-2">
+                      {skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/75"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>

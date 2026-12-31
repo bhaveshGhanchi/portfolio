@@ -20,10 +20,25 @@ const mono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+const title = "Bhavesh Ghanchi — Network and Distributed Systems";
+const description =
+  "USC MS CS '26 building network systems, distributed systems, observability, and AI infrastructure. Projects: LEAP, NimbusKV, OTAS, PrepLoop.";
+const images = [
+  {
+    url: "/og.png",
+    width: 1200,
+    height: 630,
+    alt: "Bhavesh Ghanchi, network and distributed systems. LEAP, NimbusKV, OTAS.",
+  },
+];
+
 export const metadata: Metadata = {
-  title: "Bhavesh Ghanchi",
-  description:
-    "Software engineer — distributed systems and backend. NimbusKV, OTAS, PrepLoop, LEAP, and more.",
+  metadataBase: new URL("https://portfolio-ten-fawn-43.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
