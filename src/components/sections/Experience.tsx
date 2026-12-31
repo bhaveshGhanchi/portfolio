@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/SectionLabel";
+import { anchorId, cityName, STOPS } from "@/data/journey";
 import { site } from "@/data/site";
 
 const bold = (text: string) =>
@@ -13,7 +14,7 @@ export function Experience() {
 
         <ol className="mt-8 ml-1.5 border-l border-line">
           {site.experience.map((job) => (
-            <li key={job.org} className="relative pb-4 pl-6 last:pb-0 md:pl-8">
+            <li key={job.org} id={anchorId("exp", job.org)} tabIndex={-1} className="relative scroll-mt-20 pb-4 pl-6 last:pb-0 md:pl-8">
               <span className="absolute top-7 -left-[7px] h-3 w-3 rounded-full border-2 border-accent bg-bg" />
               <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent md:grid-cols-[minmax(0,1fr)_11rem] md:p-6">
                 <div>
@@ -41,8 +42,10 @@ export function Experience() {
         <h3 className="font-display mt-12 text-2xl font-bold">Education</h3>
         <ul className="mt-4 grid gap-4 md:grid-cols-2">
           {site.education.map((edu) => (
-            <li key={edu.school} className="rounded-2xl bg-panel p-6 text-white">
-              <p className="font-mono text-xs text-accent">{edu.period}</p>
+            <li key={edu.school} id={anchorId("edu", edu.school)} tabIndex={-1} className="scroll-mt-20 rounded-2xl bg-panel p-6 text-white">
+              <p className="font-mono text-xs text-accent">
+                {edu.period} · {cityName(STOPS.find((s) => s.id === anchorId("edu", edu.school))!.city)}
+              </p>
               <p className="font-display mt-2 text-xl font-bold">{edu.school}</p>
               <p className="text-white/75">{edu.degree}</p>
               <p className="mt-4">

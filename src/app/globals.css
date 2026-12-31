@@ -76,3 +76,26 @@ body {
   stroke: #ffb199;
   stroke-width: 2.5;
 }
+
+.globe-dialog::backdrop {
+  background: rgb(22 22 22 / 0.55);
+  backdrop-filter: blur(6px);
+}
+.globe-dialog[open] {
+  animation: globe-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes globe-in {
+  from { opacity: 0; transform: scale(0.92); }
+}
+/* Marks the card the globe jumped to. */
+.arrived > div:last-child,
+li.arrived.bg-panel {
+  animation: arrived 2.2s ease-out;
+}
+@keyframes arrived {
+  0%, 45% { box-shadow: 0 0 0 4px var(--accent); }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-dialog[open] { animation: none; }
+}

@@ -4,23 +4,37 @@ import { useState } from "react";
 import { Explorer, type ArchNode, type Edge, type Step } from "./Explorer";
 
 const nodes: ArchNode[] = [
-  { id: "agent", title: "Agent", sub: "tool calls", x: 4, y: 40, w: 90, role: "Claude Code, Cursor, Codex, or any agent.", bullets: ["Makes tool calls, sends prompts, hands off to other agents.", "CLI hooks capture activity, with local spooling and retries.", "An MCP server offers the same ingest with validated schemas."] },
-  { id: "events", title: "Events", sub: "BackendEvent", x: 119, y: 40, w: 90, role: "Every call becomes one structured record.", bullets: ["Path, method, status code, latency, and outcome.", "Session, run, handoff, and attempt IDs link related calls.", "OpenTelemetry trace and span IDs are stored on each event."] },
-  { id: "brain", title: "Brain", sub: "ingest service", x: 234, y: 40, w: 90, role: "Django service that validates and stores events.", bullets: ["Queues events in Redis; Celery workers write to PostgreSQL.", "Rebuilds the lineage of a multi-agent run."], metric: "149 ms p95, 10 agents, 800 sessions (load test)" },
-  { id: "dashboard", title: "Dashboard", sub: "React", x: 349, y: 40, w: 88, role: "Where a team reads what happened.", bullets: ["Session logs and run swimlanes.", "Latency, failures, and token analytics."] },
+  { id: "agent", title: "AI agent", sub: "tool calls", x: 8, y: 16, w: 124, role: "Claude Code, Cursor, Codex, or any agent.", bullets: ["Makes tool calls, sends prompts, hands off to other agents, and retries."] },
+  { id: "cli", title: "OTAS CLI", sub: "hooks + spool", x: 158, y: 16, w: 124, role: "Hooks capture each call on the client.", bullets: ["Events are spooled locally and retried if delivery fails.", "An MCP server offers the same ingest with validated schemas."] },
+  { id: "gateway", title: "Gateway", sub: "Caddy", x: 308, y: 16, w: 124, role: "Reverse proxy in the demo deployment.", bullets: ["Routes user, project, and agent requests to UASAM.", "Routes event and query requests to Brain."] },
+  { id: "uasam", title: "UASAM", sub: "identity", x: 8, y: 116, w: 124, role: "Control plane for identity, built with Django.", bullets: ["Users, projects, agents, runs, and handoffs.", "Issues hashed API keys and session JWTs.", "Brain calls it to verify keys."] },
+  { id: "brain", title: "Brain", sub: "events", x: 158, y: 116, w: 124, role: "Data plane: validates events and answers queries.", bullets: ["Checks agent keys and session tokens before accepting events.", "Serves analytics, run events, summaries, and critical path."], metric: "149 ms p95, 10 agents, 800 sessions (load test)" },
+  { id: "dashboard", title: "Dashboard", sub: "React", x: 308, y: 116, w: 124, role: "Where a team reads what happened.", bullets: ["Session logs and run swimlanes.", "Latency, failures, and token analytics."] },
+  { id: "uasamdb", title: "uasam_db", sub: "Postgres", x: 8, y: 216, w: 124, role: "Identity data.", bullets: ["Users, projects, agents, and keys."] },
+  { id: "queue", title: "Redis", sub: "Celery queue", x: 158, y: 216, w: 124, role: "Buffers accepted events.", bullets: ["Celery workers persist them asynchronously.", "Transient database failures are retried."] },
+  { id: "braindb", title: "braindb", sub: "Postgres", x: 308, y: 216, w: 124, role: "Event data.", bullets: ["Durable events, linked by session, run, and attempt.", "OpenTelemetry trace and span IDs are stored on each event."] },
 ];
 
 const edges: Edge[] = [
-  { id: "a", d: "M94 66H119" },
-  { id: "b", d: "M209 66H234" },
-  { id: "c", d: "M324 66H349" },
+  { id: "hook", d: "M132 42H158" },
+  { id: "send", d: "M282 42H308" },
+  { id: "toBrain", d: "M340 68C330 96 270 90 240 116" },
+  { id: "toUasam", d: "M320 68C270 108 140 78 90 116" },
+  { id: "verify", d: "M158 142H132" },
+  { id: "identity", d: "M70 168V216" },
+  { id: "enqueue", d: "M220 168V216" },
+  { id: "persist", d: "M282 242H308" },
+  { id: "query", d: "M308 142H282" },
 ];
 
 const steps: Step[] = [
-  { caption: "An agent calls a tool.", nodes: ["agent"], edges: [] },
-  { caption: "A hook turns the call into a structured event.", nodes: ["agent", "events"], edges: ["a"] },
-  { caption: "Brain validates it, queues it, and stores it.", nodes: ["events", "brain"], edges: ["b"] },
-  { caption: "The dashboard rebuilds the run, including failures and retries.", nodes: ["brain", "dashboard"], edges: ["c"] },
+  { caption: "A project and agent are registered in UASAM, which issues keys.", nodes: ["gateway", "uasam", "uasamdb"], edges: ["toUasam", "identity"] },
+  { caption: "An agent calls a tool, and a CLI hook captures it.", nodes: ["agent", "cli"], edges: ["hook"] },
+  { caption: "The event goes through the gateway to Brain.", nodes: ["cli", "gateway", "brain"], edges: ["send", "toBrain"] },
+  { caption: "Brain verifies the key with UASAM.", nodes: ["brain", "uasam"], edges: ["verify"] },
+  { caption: "Accepted events are queued in Redis.", nodes: ["brain", "queue"], edges: ["enqueue"] },
+  { caption: "A Celery worker writes them to Postgres.", nodes: ["queue", "braindb"], edges: ["persist"] },
+  { caption: "The dashboard queries Brain and rebuilds the run.", nodes: ["dashboard", "brain"], edges: ["query"] },
 ];
 
 const rows = [
@@ -34,14 +48,14 @@ export function OtasArchitecture() {
   const [step, setStep] = useState(0);
   return (
     <Explorer
-      label="OTAS architecture: agent, events, Brain service, and dashboard"
+      label="OTAS architecture: agent, CLI, gateway, UASAM identity service, Brain event service, queue, databases, and dashboard"
       nodes={nodes}
       edges={edges}
       steps={steps}
       step={step}
       onStep={setStep}
-      initial="events"
-      height={132}
+      initial="uasam"
+      height={284}
       below={
         <div className="border-t border-white/10 px-4 py-3">
           <p className="font-mono text-[10px] tracking-widest text-white/55">SIMULATED TRACE (SAMPLE DATA)</p>

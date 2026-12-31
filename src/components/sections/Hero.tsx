@@ -1,5 +1,5 @@
 import { Figure } from "@/components/Figure";
-import { Globe } from "@/components/graphics/Globe";
+import { GlobeExplorer } from "@/components/graphics/GlobeExplorer";
 import { site } from "@/data/site";
 
 export function Hero() {
@@ -24,9 +24,7 @@ export function Hero() {
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line px-5 py-2.5 hover:border-ink">LinkedIn ↗</a>
             </div>
           </div>
-          <div className="hidden md:block">
-            <Globe />
-          </div>
+          <GlobeExplorer />
         </div>
         <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {site.proof.map((p) => (

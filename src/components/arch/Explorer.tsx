@@ -91,7 +91,7 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
           <span className="ml-auto font-mono text-[11px] text-white/55">Simulation</span>
         </div>
 
-        <svg viewBox={`0 0 440 ${height}`} role="group" aria-label={label} className="crosshatch mx-auto block w-full max-w-[680px]">
+        <svg viewBox={`0 0 440 ${height}`} role="group" aria-label={label} className="crosshatch mx-auto block w-full max-w-[580px]">
           {edges.map((e) => {
             const on = current.edges.includes(e.id);
             return (
