@@ -1,65 +1,28 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Magnetic } from "@/components/Magnetic";
+import { SectionLabel } from "@/components/SectionLabel";
 import { site } from "@/data/site";
+
+const pill = "rounded-full border border-line px-4 py-2 text-sm hover:border-ink";
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-28">
+    <section id="contact" className="scroll-mt-16 py-12">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="font-display max-w-2xl text-4xl font-bold tracking-tight md:text-5xl"
-        >
-          Let&apos;s talk.
-        </motion.h2>
-        <p className="mt-4 max-w-md text-muted">
-          Interested in network systems, observability, AI infrastructure, and open
-          source.
+        <SectionLabel number="05" label="Contact" />
+        <h2 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">
+          Let&apos;s build something
+          <br />
+          <span className="text-accent">reliable</span> together.
+        </h2>
+        <p className="mt-4 max-w-lg text-muted">
+          I am based in the SF Bay Area. Interested in network systems, observability, AI infrastructure, and open source.
         </p>
-
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Magnetic strength={0.2}>
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex bg-accent px-5 py-3 font-mono text-xs text-white transition hover:bg-ink"
-            >
-              {site.email}
-            </a>
-          </Magnetic>
-          <Magnetic strength={0.2}>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex border border-line px-5 py-3 font-mono text-xs transition hover:border-ink"
-            >
-              GitHub
-            </a>
-          </Magnetic>
-          <Magnetic strength={0.2}>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex border border-line px-5 py-3 font-mono text-xs transition hover:border-ink"
-            >
-              LinkedIn
-            </a>
-          </Magnetic>
-          <Magnetic strength={0.2}>
-            <a
-              href={site.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex border border-line px-5 py-3 font-mono text-xs transition hover:border-ink"
-            >
-              Resume
-            </a>
-          </Magnetic>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={`mailto:${site.email}`} className="rounded-full bg-ink px-4 py-2 text-sm break-all text-white hover:bg-accent">
+            {site.email} ↗
+          </a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className={pill}>GitHub ↗</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={pill}>LinkedIn ↗</a>
+          <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className={pill}>Resume ↗</a>
         </div>
       </div>
     </section>

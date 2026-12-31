@@ -3,24 +3,18 @@ import { IBM_Plex_Mono, Source_Sans_3, Syne } from "next/font/google";
 import "./globals.css";
 
 const display = Syne({
-  variable: "--font-display",
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
-
-const body = Source_Sans_3({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
+const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
 const mono = IBM_Plex_Mono({
-  variable: "--font-mono",
+  variable: "--font-code",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
-const title = "Bhavesh Ghanchi — Network and Distributed Systems";
+const title = "Bhavesh Ghanchi | Network and Distributed Systems";
 const description =
   "USC MS CS '26 building network systems, distributed systems, observability, and AI infrastructure. Projects: LEAP, NimbusKV, OTAS, PrepLoop.";
 const images = [
@@ -47,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-ink">{children}</body>
+      <body className="min-h-full flex flex-col bg-bg font-sans text-ink">{children}</body>
     </html>
   );
 }

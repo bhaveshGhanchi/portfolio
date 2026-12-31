@@ -1,6 +1,6 @@
-# Bhavesh Ghanchi — Portfolio
+# Bhavesh Ghanchi | Portfolio
 
-Interactive portfolio with OTAS featured, curated projects, and resume-backed experience.
+Interactive portfolio with selected systems work and resume-backed experience.
 
 ## Links
 
@@ -36,5 +36,5 @@ git checkout main
 
 ## Edit
 
-- `src/data/site.ts` — profile, experience, education, skills
-- `src/data/projects.ts` — OTAS + project list
+- `src/data/site.ts` | profile, experience, education, skills
+- `src/data/projects.ts` | project list

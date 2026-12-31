@@ -1,90 +1,71 @@
 export type Project = {
-  slug: string;
+  slug: "leap" | "nimbuskv" | "otas" | "preploop" | "earthquakemap";
   name: string;
+  tagline: string;
   summary: string;
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
-  docsUrl?: string;
-  externalUrl?: string;
-  featured?: boolean;
-  role?: string;
-  highlights?: string[];
-  metric?: { label: string; value: string };
-  result?: string;
+  metric?: { value: string; label: string };
   note?: string;
-};
-
-export const featuredProject: Project = {
-  slug: "otas",
-  name: "OTAS",
-  summary:
-    "Observability for agentic AI systems: prompts, tool calls, latency, outcomes, and execution lineage across multi-agent runs, handoffs, retries, and failures.",
-  stack: [
-    "Python",
-    "Django",
-    "PostgreSQL",
-    "Redis",
-    "Celery",
-    "OpenTelemetry",
-    "MCP",
-    "Docker",
-  ],
-  repoUrl: "https://github.com/bhaveshGhanchi/otas",
-  featured: true,
-  role: "Personal fork of Anirudh-RV/otas. My work: OpenTelemetry tracing, canonical events, MCP ingestion, CLI hooks.",
-  highlights: [
-    "Co-engineered an observability and monitoring platform for agentic AI systems, capturing prompts, tool calls, latency, and outcomes while reconstructing execution lineage across multi-agent runs, handoffs, retries, and failures.",
-    "Built OpenTelemetry tracing and a Pydantic-validated MCP ingestion server with CLI hooks for Claude Code, Cursor, and Codex.",
-    "Load-tested 10 concurrent agents across 800 sessions at 149 ms p95 latency.",
-  ],
-  metric: { label: "p95 latency", value: "149 ms" },
+  comingSoon?: boolean;
+  eyebrow: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "leap",
+    eyebrow: "Networking",
     name: "LEAP",
+    tagline: "UDP is fast but unreliable. LEAP adds TCP-style reliability from scratch.",
     summary:
-      "TCP-style reliable transport over UDP in Java. Sliding window, fast retransmission, congestion control, adaptive timeout, and SHA-256 integrity checks.",
-    result: "46.2 MB/s at 0% loss; 88.8% efficiency at 10% loss.",
+      "TCP-style reliable transport in Java with a sliding window, fast retransmission, congestion control, adaptive timeout, and SHA-256 integrity checks.",
     stack: ["Java", "UDP", "Maven"],
     repoUrl: "https://github.com/bhaveshGhanchi/leap",
+    metric: { value: "46.2 MB/s", label: "at 0% loss, 88.8% efficiency at 10% loss" },
   },
   {
     slug: "nimbuskv",
+    eyebrow: "Distributed systems",
     name: "NimbusKV",
+    tagline: "When one database node fails, data and writes have to survive.",
     summary:
-      "Replicated key-value store in Go, standard library only. Raft-style leader election, majority writes, dynamic membership, and crash-safe persistence.",
-    result: "~100 ms median failover in local 3-node tests.",
+      "Written in Go with the standard library only. Raft-style leader election, majority writes, dynamic membership, and crash-safe persistence.",
     stack: ["Go", "HTTP", "Docker Compose", "Raft"],
     repoUrl: "https://github.com/bhaveshGhanchi/NimbusKV",
-  },
-  {
-    slug: "otas",
-    name: "OTAS",
-    summary: featuredProject.summary,
-    note: featuredProject.role,
-    result: "149 ms p95 latency with 10 concurrent agents across 800 sessions.",
-    stack: ["Python", "Django", "OpenTelemetry", "PostgreSQL", "MCP"],
-    repoUrl: featuredProject.repoUrl,
+    metric: { value: "~100 ms", label: "median failover in local 3-node tests" },
   },
   {
     slug: "preploop",
+    eyebrow: "Live product",
     name: "PrepLoop",
+    tagline: "Interview prep is scattered. PrepLoop keeps one approach-first practice loop.",
     summary:
-      "Interview prep workspace for coding practice, system design, and behavioral stories, with cross-device sync and offline caching.",
+      "Coding practice, system design, and behavioral stories, with cross-device sync and offline caching.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
     repoUrl: "https://github.com/bhaveshGhanchi/PrepLoop",
     liveUrl: "https://prep-loop-two.vercel.app",
   },
   {
-    slug: "biomedical-rag",
-    name: "Biomedical RAG",
+    slug: "otas",
+    eyebrow: "Observability · personal fork of Anirudh-RV/otas",
+    name: "OTAS",
+    tagline: "Agents call tools, fail, retry, and hand off. Teams need to see what happened.",
     summary:
-      "Biomedical question-answering with MiniLM embeddings, FAISS retrieval, and QLoRA-tuned Mistral-7B.",
-    result: "0.88–0.90 BERTScore F1 on MedQuAD.",
-    stack: ["PyTorch", "FAISS", "QLoRA", "Mistral-7B"],
-    externalUrl: "https://arxiv.org/abs/2509.05505",
+      "Captures prompts, tool calls, latency, outcomes, and execution lineage across multi-agent runs, handoffs, retries, and failures.",
+    note: "My work in this fork: OpenTelemetry tracing, canonical events, MCP ingestion, CLI hooks.",
+    stack: ["Python", "Django", "OpenTelemetry", "PostgreSQL", "MCP"],
+    repoUrl: "https://github.com/bhaveshGhanchi/otas",
+    metric: { value: "149 ms", label: "p95 latency with 10 concurrent agents across 800 sessions" },
+  },
+  {
+    slug: "earthquakemap",
+    eyebrow: "In development",
+    name: "EarthQuakeMap",
+    tagline: "California public data exists, but it is scattered across agencies.",
+    summary:
+      "Earthquake history since 1996 by hexagon, plus live incidents, cameras, closures, and wildfires from government feeds.",
+    stack: ["Next.js", "MapLibre", "H3"],
+    comingSoon: true,
   },
 ];
