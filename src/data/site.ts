@@ -97,7 +97,7 @@ export const site = {
     {
       title: "Biomedical Literature Q&A System Using RAG",
       authors: "M. Garg, L. Wang, B. Ghanchi, et al.",
-      venue: "arXiv:2509.05505, Sep 2025",
+      venue: "Preprint, arXiv:2509.05505, Sep 2025",
       url: "https://arxiv.org/abs/2509.05505",
       stat: { value: "0.88 to 0.90", label: "BERTScore F1 on MedQuAD" },
       summary:

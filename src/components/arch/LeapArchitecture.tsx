@@ -32,7 +32,7 @@ const run: (Step & { packets: State[] })[] = [
   { caption: "The file is complete and its SHA-256 hash matches.", nodes: ["receiver", "sha"], edges: ["verify"], packets: ["acked", "acked", "acked", "acked", "acked", "acked", "acked"] },
 ];
 
-const fill: Record<State, string> = { waiting: "#2b2b2b", flying: "#ff4b1f", lost: "#2b2b2b", received: "#8a8a8a", acked: "#3f9d78" };
+const fill: Record<State, string> = { waiting: "#ece8df", flying: "#ff4b1f", lost: "#ffffff", received: "#a49d90", acked: "#0f766e" };
 
 export function LeapArchitecture() {
   const [step, setStep] = useState(0);
@@ -48,11 +48,11 @@ export function LeapArchitecture() {
       height={270}
       extra={
         <g aria-hidden>
-          <text x="8" y="222" fontSize="11" fill="#ffffffa0">Packets: orange in flight, grey buffered, green acknowledged, dashed lost</text>
+          <text x="8" y="222" fontSize="11" fill="#5f5b54">Packets: orange in flight, grey buffered, green acknowledged, dashed lost</text>
           {run[step].packets.map((state, i) => (
             <g key={i}>
               <rect x={8 + i * 62} y="232" width="52" height="28" rx="6" fill={fill[state]} stroke={state === "lost" ? "#ff4b1f" : "none"} strokeDasharray="4 3" />
-              <text x={34 + i * 62} y="251" textAnchor="middle" fontSize="12" fill="#fff">{i + 1}</text>
+              <text x={34 + i * 62} y="251" textAnchor="middle" fontSize="12" fill={state === "waiting" || state === "lost" ? "#161616" : "#fff"}>{i + 1}</text>
             </g>
           ))}
         </g>

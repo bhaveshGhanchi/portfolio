@@ -57,10 +57,10 @@ export function OtasArchitecture() {
       initial="uasam"
       height={284}
       below={
-        <div className="border-t border-white/10 px-4 py-3">
-          <p className="font-mono text-[10px] tracking-widest text-white/55">SIMULATED TRACE (SAMPLE DATA)</p>
+        <div className="border-t border-line px-4 py-3">
+          <p className="font-mono text-[10px] tracking-widest text-muted">SIMULATED TRACE (SAMPLE DATA)</p>
           <table className="mt-2 w-full text-left font-mono text-[11px]">
-            <thead className="text-white/45">
+            <thead className="text-muted">
               <tr>
                 <th className="py-1 font-normal">path</th>
                 <th className="font-normal">status</th>
@@ -70,9 +70,9 @@ export function OtasArchitecture() {
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={i} className={`border-t border-white/10 transition-opacity ${i <= step ? "opacity-100" : "opacity-15"}`}>
+                <tr key={i} className={`border-t border-line transition-opacity ${i <= step ? "opacity-100" : "opacity-15"}`}>
                   <td className="py-1.5">{r.path}</td>
-                  <td className={r.status >= 500 ? "text-accent" : "text-[#6fd0a8]"}>{r.status}</td>
+                  <td className={r.status >= 500 ? "text-accent-text" : "text-teal-700"}>{r.status}</td>
                   <td>{r.ms} ms</td>
                   <td>{r.attempt}</td>
                 </tr>

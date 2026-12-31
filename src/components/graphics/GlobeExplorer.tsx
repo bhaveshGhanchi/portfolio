@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Globe } from "@/components/graphics/Globe";
-import { CITIES, cityName, stopsIn, type CityId } from "@/data/journey";
+import { CITIES, cityName, placesIn, type CityId } from "@/data/journey";
 
 /** The small hero globe, and the large one in a dialog with the places marked. */
 export function GlobeExplorer() {
@@ -78,7 +78,8 @@ export function GlobeExplorer() {
           </div>
           <div className="grid gap-4 px-5 pt-16 pb-5 md:grid-cols-[minmax(0,1fr)_19rem] md:px-7 md:pt-7 md:pb-7">
             <div>
-              <div className="flex flex-wrap gap-2">
+              {/* Leaves room for the close button once the dialog scrolls. */}
+              <div className="flex flex-wrap gap-2 pr-12 md:pr-0">
                 {CITIES.map((c) => (
                   <button
                     key={c.id}
@@ -96,10 +97,10 @@ export function GlobeExplorer() {
               </div>
               <p className="text-center font-mono text-[11px] text-muted">Drag to spin. Pick a pin to read about it.</p>
               <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted">
-                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-accent" />Worked</span>
-                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-[3px] border-ink bg-accent" />Studied and worked</span>
-                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-teal-700" />India and United States</span>
-                <span>Number: entries</span>
+                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-accent" />Worked here</span>
+                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-[3px] border-ink bg-accent" />Studied and worked here</span>
+                <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-teal-700" />Countries: India, United States</span>
+                <span>Number: schools and employers</span>
               </p>
             </div>
             <div ref={panel} aria-live="polite">
@@ -111,15 +112,19 @@ export function GlobeExplorer() {
               {city ? (
                 <>
                   <ul className="mt-3 space-y-3">
-                    {stopsIn(city).map((s) => (
-                      <li key={s.id} className="rounded-xl border border-line bg-surface p-4">
-                        <p className="font-mono text-[10px] tracking-widest text-accent-text uppercase">{s.kind}</p>
-                        <p className="mt-1 font-semibold leading-snug">{s.title}</p>
-                        <p className="text-xs text-muted">{s.detail}</p>
-                        <p className="mt-2 text-sm">{s.story}</p>
-                        <button type="button" onClick={() => goTo(s.id)} className="mt-3 min-h-11 rounded-full border border-ink px-4 text-sm hover:bg-ink hover:text-white">
-                          Jump to {s.kind === "worked" ? "experience" : "education"} →
-                        </button>
+                    {placesIn(city).map((place) => (
+                      <li key={place.title} className="rounded-xl border border-line bg-surface p-4">
+                        <p className="font-mono text-[10px] tracking-widest text-accent-text uppercase">{place.kind}</p>
+                        <p className="mt-1 font-semibold leading-snug">{place.title}</p>
+                        {place.entries.map((s) => (
+                          <div key={s.id} className="mt-2">
+                            <p className="text-xs text-muted">{s.detail}</p>
+                            <p className="mt-1 text-sm">{s.story}</p>
+                            <button type="button" onClick={() => goTo(s.id)} className="mt-2 min-h-11 rounded-full border border-ink px-4 text-sm hover:bg-ink hover:text-white">
+                              Jump to {s.kind === "worked" ? "experience" : "education"}
+                            </button>
+                          </div>
+                        ))}
                       </li>
                     ))}
                   </ul>
@@ -131,7 +136,7 @@ export function GlobeExplorer() {
                     <li key={c.id}>
                       <button type="button" onClick={() => setCity(c.id)} className="min-h-11 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-left hover:border-accent">
                         <span className="block font-semibold leading-snug">{c.name}</span>
-                        <span className="block text-xs text-muted">{stopsIn(c.id).map((s) => s.title).join(", ")}</span>
+                        <span className="block text-xs text-muted">{placesIn(c.id).map((p) => p.title).join(", ")}</span>
                       </button>
                     </li>
                   ))}

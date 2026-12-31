@@ -51,8 +51,8 @@ body {
 
 .crosshatch {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(22, 22, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 22, 22, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -73,7 +73,7 @@ body {
 
 .node:focus-visible rect,
 .node:hover rect {
-  stroke: #ffb199;
+  stroke: #ff4b1f;
   stroke-width: 2.5;
 }
 

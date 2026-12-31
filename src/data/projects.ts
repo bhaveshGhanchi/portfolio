@@ -1,5 +1,5 @@
 export type Project = {
-  slug: "leap" | "nimbuskv" | "otas" | "preploop" | "earthquakemap";
+  slug: "leap" | "nimbuskv" | "otas" | "preploop" | "terrapulse";
   name: string;
   tagline: string;
   summary: string;
@@ -9,6 +9,8 @@ export type Project = {
   metric?: { value: string; label: string };
   note?: string;
   comingSoon?: boolean;
+  /** Stays readable while the rest of an unreleased project is blurred. */
+  publicLine?: string;
   eyebrow: string;
 };
 
@@ -59,13 +61,15 @@ export const projects: Project[] = [
     metric: { value: "149 ms", label: "p95 latency with 10 concurrent agents across 800 sessions" },
   },
   {
-    slug: "earthquakemap",
+    slug: "terrapulse",
     eyebrow: "In development",
-    name: "EarthQuakeMap",
-    tagline: "California public data exists, but it is scattered across agencies.",
+    name: "TerraPulse",
+    tagline: "Live earth, road, and hazard map.",
+    note: "California first, then the United States, India, and Asia. #TerraPulse",
     summary:
       "Earthquake history since 1996 by hexagon, plus live incidents, cameras, closures, and wildfires from government feeds.",
     stack: ["Next.js", "MapLibre", "H3"],
     comingSoon: true,
+    publicLine: "Public-safety map · Next.js, MapLibre, H3 · Data: USGS, CHP, Caltrans, CAL FIRE",
   },
 ];

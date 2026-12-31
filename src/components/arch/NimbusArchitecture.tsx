@@ -75,7 +75,7 @@ export function NimbusArchitecture() {
     { id: "failover", title: "Failover", sub: "new election", x: 240, y: 224, w: 140, role: "Replacing a failed leader.", bullets: ["A follower that misses heartbeats starts an election.", "Measured with an 80 to 160 ms election timeout. The default is 800 to 1500 ms."], metric: "~100 ms median failover, local 3-node tests" },
   ];
 
-  const button = "min-h-10 rounded-full border border-white/20 px-4 font-mono text-xs text-white/85 transition enabled:hover:border-accent disabled:opacity-35";
+  const button = "min-h-10 rounded-full border border-line bg-surface px-4 font-mono text-xs text-ink transition enabled:hover:border-accent disabled:opacity-35";
 
   return (
     <Explorer

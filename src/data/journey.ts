@@ -43,3 +43,11 @@ export const STOPS = [
 
 export const cityName = (id: CityId) => CITIES.find((c) => c.id === id)!.name;
 export const stopsIn = (id: CityId) => STOPS.filter((s) => s.city === id);
+
+/** A school and a job at the same place are one entry. */
+export const placesIn = (id: CityId) =>
+  [...new Set(stopsIn(id).map((s) => s.title))].map((title) => {
+    const entries = stopsIn(id).filter((s) => s.title === title);
+    const kinds = new Set(entries.map((s) => s.kind));
+    return { title, entries, kind: kinds.size > 1 ? "studied and worked" : entries[0].kind };
+  });

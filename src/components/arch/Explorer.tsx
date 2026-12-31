@@ -33,7 +33,7 @@ type Props = {
 };
 
 const control =
-  "min-h-10 rounded-full border border-white/20 px-4 font-mono text-xs text-white/85 transition hover:border-accent hover:text-white";
+  "min-h-10 rounded-full border border-line bg-surface px-4 font-mono text-xs text-ink transition hover:border-accent";
 
 export function Explorer({ label, nodes, edges, steps, step, onStep, initial, height, extra, actions, below, down }: Props) {
   const [selected, setSelected] = useState(initial);
@@ -71,9 +71,9 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
   }, [running, step, steps.length, onStep]);
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-2xl bg-panel text-white lg:grid lg:grid-cols-[minmax(0,1fr)_19rem]">
+    <div ref={ref} className="overflow-hidden rounded-2xl border border-line bg-surface text-ink lg:grid lg:grid-cols-[minmax(0,1fr)_19rem]">
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2 border-b border-white/10 p-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-bg p-3">
           <button type="button" className={`${control} ${playing ? "" : "border-accent bg-accent text-white"}`} onClick={() => setPlaying(!playing)}>
             {playing ? "Pause" : "Play"}
           </button>
@@ -88,7 +88,7 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
             Step
           </button>
           {actions}
-          <span className="ml-auto font-mono text-[11px] text-white/55">Simulation</span>
+          <span className="ml-auto font-mono text-[11px] text-muted">Simulation</span>
         </div>
 
         <svg viewBox={`0 0 440 ${height}`} role="group" aria-label={label} className="crosshatch mx-auto block w-full max-w-[580px]">
@@ -96,9 +96,9 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
             const on = current.edges.includes(e.id);
             return (
               <g key={e.id}>
-                <path id={`${uid}-${e.id}`} d={e.d} fill="none" stroke={on ? "#ff4b1f" : "#ffffff30"} strokeWidth={on ? 1.8 : 1} className={on ? "flow" : ""} style={{ animationPlayState: running ? "running" : "paused" }} />
+                <path id={`${uid}-${e.id}`} d={e.d} fill="none" stroke={on ? "#ff4b1f" : "#d3ccbd"} strokeWidth={on ? 1.8 : 1} className={on ? "flow" : ""} style={{ animationPlayState: running ? "running" : "paused" }} />
                 {on && running ? (
-                  <circle r="3.5" fill="#ffb199">
+                  <circle r="3.5" fill="#c2360f">
                     <animateMotion dur="0.95s" repeatCount="indefinite" begin="indefinite" ref={(a) => (a as SVGAnimationElement | null)?.beginElement()}>
                       <mpath href={`#${uid}-${e.id}`} />
                     </animateMotion>
@@ -129,15 +129,15 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
                   }
                 }}
               >
-                <rect x={n.x} y={n.y} width={n.w} height="52" rx="10" fill={picked ? "#3a1b12" : "#232323"} stroke={picked || active ? "#ff4b1f" : "#ffffff30"} strokeWidth={picked ? 2.2 : 1} strokeDasharray={dead ? "4 4" : undefined} />
-                <text x={n.x + n.w / 2} y={n.y + 22} textAnchor="middle" fontSize="14" fontWeight="600" fill="#fff">{n.title}</text>
-                <text x={n.x + n.w / 2} y={n.y + 39} textAnchor="middle" fontSize="12" fill="#ffffffb0">{n.sub}</text>
+                <rect x={n.x} y={n.y} width={n.w} height="52" rx="10" fill={picked ? "#ffe9e2" : "#ffffff"} stroke={picked || active ? "#ff4b1f" : "#d3ccbd"} strokeWidth={picked ? 2.2 : 1} strokeDasharray={dead ? "4 4" : undefined} />
+                <text x={n.x + n.w / 2} y={n.y + 22} textAnchor="middle" fontSize="14" fontWeight="600" fill="#161616">{n.title}</text>
+                <text x={n.x + n.w / 2} y={n.y + 39} textAnchor="middle" fontSize="12" fill="#5f5b54">{n.sub}</text>
               </g>
             );
           })}
         </svg>
 
-        <p className="border-t border-white/10 px-4 py-3 text-sm text-white/80" aria-live={playing ? "off" : "polite"}>
+        <p className="border-t border-line px-4 py-3 text-sm" aria-live={playing ? "off" : "polite"}>
           <span className="mr-2 font-mono text-[11px] text-accent">
             {(step % steps.length) + 1}/{steps.length}
           </span>
@@ -146,17 +146,17 @@ export function Explorer({ label, nodes, edges, steps, step, onStep, initial, he
         {below}
       </div>
 
-      <aside className="border-t border-white/10 p-5 lg:border-t-0 lg:border-l" aria-label={`${node.title} details`}>
-        <p className="font-mono text-[10px] tracking-widest text-accent">SELECTED NODE</p>
+      <aside className="border-t border-line bg-bg p-5 lg:border-t-0 lg:border-l" aria-label={`${node.title} details`}>
+        <p className="font-mono text-[10px] tracking-widest text-accent-text">SELECTED NODE</p>
         <h4 className="font-display mt-2 text-xl font-bold">{node.title}</h4>
-        <p className="mt-1 text-sm text-white/65">{node.role}</p>
-        <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-white/80">
+        <p className="mt-1 text-sm text-muted">{node.role}</p>
+        <ul className="mt-4 space-y-2.5 text-sm leading-relaxed">
           {node.bullets.map((b) => (
-            <li key={b} className="border-t border-white/10 pt-2.5">{b}</li>
+            <li key={b} className="border-t border-line pt-2.5">{b}</li>
           ))}
         </ul>
-        {node.metric ? <p className="mt-4 rounded-lg bg-accent/15 px-3 py-2 font-mono text-xs text-[#ffb199]">{node.metric}</p> : null}
-        <p className="mt-4 text-xs text-white/55">Click any box in the diagram to inspect it.</p>
+        {node.metric ? <p className="mt-4 rounded-lg bg-accent/10 px-3 py-2 font-mono text-xs text-accent-text">{node.metric}</p> : null}
+        <p className="mt-4 text-xs text-muted">Click any box in the diagram to inspect it.</p>
       </aside>
     </div>
   );

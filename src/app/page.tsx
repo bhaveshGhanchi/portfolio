@@ -1,3 +1,4 @@
+import { Buddy } from "@/components/Buddy";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Contact } from "@/components/sections/Contact";
@@ -18,6 +19,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Buddy />
     </>
   );
 }

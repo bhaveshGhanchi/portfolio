@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CITIES, stopsIn, type CityId } from "@/data/journey";
+import { CITIES, placesIn, stopsIn, type CityId } from "@/data/journey";
 import { HEXES, MARKED } from "@/data/hexes";
 
 const RAD = Math.PI / 180;
@@ -38,12 +38,13 @@ const PINS = CITIES.map((c) => {
   ]
     .filter(Boolean)
     .join(", ");
-  return { ...c, v: toVec(c.lng, c.lat), count: stops.length, studied, summary };
+  return { ...c, v: toVec(c.lng, c.lat), count: placesIn(c.id).length, studied, summary };
 });
 // The order of the journey: Mumbai, then Los Angeles, then the Bay Area.
 const LINKS = [[0, 1], [1, 2]];
-// Los Angeles and the Bay Area are close together, so their labels go opposite ways.
-const LABEL: Record<CityId, [number, number, CanvasTextAlign]> = { mumbai: [14, -10, "left"], la: [14, 22, "left"], bay: [-14, -12, "right"] };
+// The two California pins sit out over the ocean so they do not cover the state.
+const OFFSET: Record<CityId, [number, number]> = { mumbai: [0, 0], bay: [-34, -16], la: [-28, 30] };
+const LABEL: Record<CityId, [number, number, CanvasTextAlign]> = { mumbai: [14, -10, "left"], la: [-14, 16, "right"], bay: [-14, -12, "right"] };
 
 type Props = {
   large?: boolean;
@@ -111,26 +112,14 @@ export function Globe(props: Props) {
       ctx.closePath();
     };
 
-    // Where each pin is drawn. Neighbors such as LA and SF are nudged apart.
+    // Where each pin is drawn, and the spot on the globe that it marks.
     const placePins = () => {
-      const gap = latest.current.large ? 28 : 11;
-      const placed = PINS.map((pin) => ({ pin, q: project(pin.v, size * 0.44 * 1.02) }));
-      for (let i = 0; i < placed.length; i++) {
-        for (let j = i + 1; j < placed.length; j++) {
-          const a = placed[i].q;
-          const b = placed[j].q;
-          const d = Math.hypot(b.x - a.x, b.y - a.y);
-          if (d >= gap || a.z < 0.05 || b.z < 0.05) continue;
-          const ux = d ? (b.x - a.x) / d : 1;
-          const uy = d ? (b.y - a.y) / d : 0;
-          const push = (gap - d) / 2;
-          a.x -= ux * push;
-          a.y -= uy * push;
-          b.x += ux * push;
-          b.y += uy * push;
-        }
-      }
-      return placed;
+      const scale = latest.current.large ? 1 : 0.4;
+      return PINS.map((pin) => {
+        const at = project(pin.v, size * 0.44 * 1.02);
+        const [dx, dy] = OFFSET[pin.id];
+        return { pin, at, q: { x: at.x + dx * scale, y: at.y + dy * scale, z: at.z } };
+      });
     };
 
     const findHovered = (r: number) => {
@@ -196,13 +185,13 @@ export function Globe(props: Props) {
         const arc = (t: number) => {
           const m = PINS[a].v.map((c, k) => c * (1 - t) + PINS[b].v[k] * t) as Vec;
           const len = Math.hypot(...m);
-          return project(m.map((c) => c / len) as Vec, r * (1.02 + 0.09 * Math.sin(Math.PI * t)));
+          return project(m.map((c) => c / len) as Vec, r * (1.01 + 0.025 * Math.sin(Math.PI * t)));
         };
         ctx.beginPath();
         let drawing = false;
         for (let i = 0; i <= 48; i++) {
           const p = arc(i / 48);
-          if (p.z < 0) drawing = false;
+          if (p.z < 0.12) drawing = false;
           else if (drawing) ctx.lineTo(p.x, p.y);
           else {
             ctx.moveTo(p.x, p.y);
@@ -213,7 +202,7 @@ export function Globe(props: Props) {
         ctx.lineWidth = 1.2;
         ctx.stroke();
         const packet = arc((clock * 0.00025 + index * 0.37) % 1);
-        if (packet.z > 0) dot(packet.x, packet.y, size * 0.01, ACCENT);
+        if (packet.z > 0.12) dot(packet.x, packet.y, size * 0.01, ACCENT);
       }
 
       const { large, focus } = latest.current;
@@ -244,11 +233,20 @@ export function Globe(props: Props) {
         return { x: left, y: top, w };
       };
 
-      for (const { pin, q: p } of placePins()) {
+      for (const { pin, at, q: p } of placePins()) {
         if (p.z < 0.05) continue; // Far side.
         const active = focus === pin.id;
         const radius = large ? (active ? 12 : 10) : 4;
         const pulse = still ? 1 : 1 + 0.25 * Math.sin(clock * 0.004);
+        if (at.x !== p.x || at.y !== p.y) {
+          ctx.strokeStyle = "rgba(22,22,22,0.7)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(at.x, at.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          dot(at.x, at.y, large ? 2.5 : 1.5, "#161616");
+        }
         dot(p.x, p.y, (radius + 5) * pulse, "rgba(255,75,31,0.22)");
         if (pin.studied) dot(p.x, p.y, radius + 2.5, "#161616");
         dot(p.x, p.y, radius, ACCENT);
@@ -279,7 +277,7 @@ export function Globe(props: Props) {
     const tick = (now: number) => {
       const dt = last ? Math.min(now - last, 50) : 16;
       last = now;
-      if (latest.current.paused) {
+      if (latest.current.paused || (!latest.current.large && document.querySelector("dialog[open]"))) {
         // The dialog took over, so forget where the mouse was.
         if (!wasPaused) pointer = drag = null;
         wasPaused = true;
